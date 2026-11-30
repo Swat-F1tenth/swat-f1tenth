@@ -29,10 +29,23 @@ The team workspace on the car is `~/swat_ws` (what `.bashrc` sources, branch `sw
 The team config is never edited. `scripts/car_profile.sh bringup` passes this file in with
 `vesc_config:=`, so launching the normal way still gives the shared setup.
 
+## IMU (checked 2026-11-30)
+
+`/sensors/imu/raw`, about 28 Hz, from the VESC's built-in IMU.
+
+- Gyro is in **degrees per second**, not rad/s. A 90 degree hand turn to the left integrated
+  to +89.6 on z. Multiply by pi/180 before using it anywhere that expects ROS units
+  (slam_toolbox, robot_localization, sysid fits).
+- Sign follows ROS: z positive = turning left (counter-clockwise from above).
+- Accel is in g, z up: about +1.03 at rest, so the board is mounted flat.
+- Gyro bias at rest is about 0.25 deg/s; subtract the first few seconds' mean.
+
+## Wi-Fi
+
+Power saving was turned off on 2026-11-30 (`wifi.powersave = 2`). The car answers over Wi-Fi
+straight away now, even after sitting idle. USB fallback: `ssh` to `192.168.55.1`.
+
 ## Still to measure
 
 - `speed_to_erpm_gain` (4210): 5 m tape test, compare odom distance.
 - Steering gain (-0.95 servo per rad): the IMU gives true yaw rate, so the sysid run measures it.
-- IMU gyro units and sign: turn the car 90 degrees by hand while recording.
-- Car Wi-Fi power saving is on (`wifi.powersave = 3`), which makes the car unreachable over
-  Wi-Fi until it sends traffic. Fix needs sudo, see the notes.
