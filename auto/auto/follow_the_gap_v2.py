@@ -73,14 +73,26 @@ class DisparityFollowGap(Node):
         if max_val <= 0.1:
             return
 
-        # Get all beam indices within 15cm of the maximum distance
+        # Sticky rule: stay within +/-20 deg of the previous target unless another
+        # direction is at least 1 m deeper; let go when that direction is < 2 m deep,
+        # and never hold for more than 0.5 s (stops circling at the fork)
         prev = getattr(self, 'prev_target', None)
+        now = self.get_clock().now().nanoseconds * 1e-9
         search = proc_ranges
         if prev is not None:
             near = np.abs(proc_angles - prev) < np.radians(20)
-            if near.any() and max_val - proc_ranges[near].max() < 1.0:
-                search = np.where(near, proc_ranges, -1.0)
-                max_val = search.max()
+            if near.any():
+                near_max = proc_ranges[near].max()
+                if max_val - near_max < 1.0 and near_max >= 2.0:
+                    if getattr(self, 'hold_start', None) is None:
+                        self.hold_start = now
+                    if now - self.hold_start < 0.5:
+                        search = np.where(near, proc_ranges, -1.0)
+                        max_val = search.max()
+                else:
+                    self.hold_start = None
+
+        # Get all beam indices within 15cm of the maximum distance
         max_indices = np.where(search >= (max_val - 0.15))[0]
         gaps = np.split(max_indices, np.where(np.diff(max_indices) != 1)[0] + 1)
         largest_gap = max(gaps, key=len)
@@ -88,7 +100,7 @@ class DisparityFollowGap(Node):
         target_angle = proc_angles[target_idx]
         self.prev_target = target_angle
         #self.get_logger().info(f'gaps={len(gaps)} target={np.degrees(target_angle):.0f} deg max={max_val:.2f}')
-	
+        
         # 4. Steering Deadband & Low-Pass Filter
         if abs(target_angle) < np.radians(2.0):
             target_angle = 0.0
@@ -96,8 +108,13 @@ class DisparityFollowGap(Node):
         smoothed_steering = (self.SMOOTHING_ALPHA * target_angle) + ((1.0 - self.SMOOTHING_ALPHA) * self.prev_steering)
         self.prev_steering = smoothed_steering
 
-        # 5. Speed Profiling
-        speed = 1.5 if abs(target_angle) < np.radians(10) else 1
+        # 5. Speed: faster when the chosen direction is deep and straight
+        V_CORNER, V_MAX, A_BRAKE = 1.9, 2.5, 1.5
+        depth = proc_ranges[target_idx]   # free space toward the target
+        v_depth = np.sqrt(V_CORNER**2 + 2 * A_BRAKE * max(depth - 0.8, 0.0))
+        v_angle = V_MAX - (V_MAX - V_CORNER) * min(abs(target_angle) / np.radians(40), 1.0)
+        speed = float(np.clip(min(v_depth, v_angle), V_CORNER, V_MAX))
+        #speed = 1.5 if abs(target_angle) < np.radians(10) else 1.0
 
         # Publish
         drive_msg = AckermannDriveStamped()
