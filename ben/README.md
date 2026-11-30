@@ -15,6 +15,22 @@ Everything here is Ben's and lives only on the `ben` branch. Nothing in it edits
 | [`scripts/`](scripts/) | Tools: driving, system ID, mapping, run analysis |
 | [`tracks/`](tracks/) | Maps built with slam_toolbox |
 
+## Latest results: real car, lab track (2026-11-30)
+
+![Mean speed per run](assets/speed_2026-11-30.png)
+
+- **Mean speed 2.00 -> 2.40 m/s (+20%)** from gap_v3 to gap_v4 on the same track, sustained over a
+  9-minute, **754 m** run. Top speed **2.43 -> 3.52 m/s (+45%)**.
+- **~2.0 km and ~23 min of autonomous driving** in one session; mean speed **1.07 -> 2.40 m/s**.
+- Every speed limit in gap_v4 comes from a **measured** number (braking 1.8-2.6 m/s^2, acceleration
+  ~3 m/s^2, steering gain 0.925), not a sim guess. See [CALIBRATION.md](CALIBRATION.md).
+- **Clean slam_toolbox map** of the lab track; two independent passes agree ([tracks/](tracks/)).
+
+> [!NOTE]
+> These are mean moving speeds from odometry, not lap times: this track has S-bends and the
+> layout changed during the day (foam blocks added), so laps are not yet timed reliably. Lap
+> timing against the map is next. One day, one track. Details: [sessions/2026-11-30.md](sessions/2026-11-30.md).
+
 ## Setup
 
 ```bash
