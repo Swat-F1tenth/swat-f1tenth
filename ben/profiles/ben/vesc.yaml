@@ -1,0 +1,56 @@
+# Ben's car profile. A full copy of f1tenth_stack/config/vesc.yaml with only the lines marked
+# CHANGED altered. Passed in at launch via vesc_config:=, so Sean's file on the car is never
+# touched and he gets his own setup back by launching normally.
+/**:
+  ros__parameters:
+    speed_to_erpm_gain: 4210.0
+    speed_to_erpm_offset: 0.0
+
+    steering_angle_to_servo_gain: -0.95
+    steering_angle_to_servo_offset: 0.57
+
+    port: /dev/sensors/vesc
+    duty_cycle_min: -1.0
+    duty_cycle_max: 1.0
+    current_min: -100.0
+    current_max: 100.0
+    brake_min: -20000.0
+    brake_max: 200000.0
+    speed_min: -23250.0
+    speed_max: 23250.0
+    position_min: 0.0
+    position_max: 0.0
+    # CHANGED  0.25 -> 0.15
+    # Calibrated on the car 2026-11-30, wheels off the ground: straight ahead is 0.57 (the
+    # existing offset is right), and the wheels still turned freely with no strain at 0.25,
+    # 0.20 and 0.15, so 0.25 was a software clamp, not the mechanical stop. 0.15 makes left
+    # travel equal to right (0.42 either side of 0.57), so steering is symmetric at about
+    # +/-0.442 rad instead of +0.337 left / -0.442 right. Right was also still free at 0.99.
+    servo_min: 0.15
+    servo_max: 0.99
+
+vesc_to_odom_node:
+  ros__parameters:
+    odom_frame: odom
+    base_frame: base_link
+    publish_tf: true
+    use_servo_cmd_to_calc_angular_velocity: true
+    # CHANGED  0.25 -> 0.324
+    # Traxxas publishes 324 mm for the Ford Fiesta ST Rally VXL; measured 32 cm axle to axle
+    # on the actual car (2026-11-29), so spec and car agree.
+    # At 0.25 the yaw rate this node reports is ~30% too high, and since it is computed from the
+    # servo command rather than measured, nothing downstream can detect the error.
+    wheelbase: 0.324
+
+throttle_interpolator:
+  ros__parameters:
+    rpm_input_topic: commands/motor/unsmoothed_speed
+    rpm_output_topic: commands/motor/speed
+    servo_input_topic: commands/servo/unsmoothed_position
+    servo_output_topic: commands/servo/position
+    # Raise this in the lab once the sysid run shows what the car can actually do. It is a
+    # software cap, not a grip limit: every acceleration measured in the V0 bags sat under it.
+    max_acceleration: 2.5
+    throttle_smoother_rate: 75.0
+    max_servo_speed: 3.2
+    servo_smoother_rate: 75.0
