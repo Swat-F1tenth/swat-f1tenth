@@ -28,6 +28,10 @@ Laps timed by locating the car on the slam_toolbox map ([how](guides/lap_timing.
   steering gain 0.925), not a sim guess. See [CALIBRATION.md](CALIBRATION.md).
 - **Clean slam_toolbox map** of the lab track; two independent passes agree ([tracks/](tracks/)).
 
+The lab layout changes each session, so these times are for the 2026-11-30 layout only. Future
+sessions map their own layout and compare gap_v3, gap_v4 and human laps back to back on it
+([checklist](guides/lab_checklist.md)).
+
 <details><summary>Mean speed per run, and the localised paths</summary>
 
 ![Mean speed per run](assets/speed_2026-11-30.png)

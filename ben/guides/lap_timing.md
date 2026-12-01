@@ -22,7 +22,7 @@ writes `<bag>/localised_path.csv` (`t,x,y,yaw,fit_err_m`).
 ## What counts as a clean lap
 - no stop longer than 1 s (excludes hits, pinning, you restarting the algorithm),
 - no localiser jump over 0.5 m,
-- path length within 20% of `--lap-len` (41.1 m on the 2026-11-30 lab layout).
+- path length within 20% of `--lap-len` (41.1 m on the 2026-11-30 layout; set it per layout).
 
 ## Check before trusting it
 - `fit` median should be under ~2 cm, re-inits near 0 for a clean run.
@@ -30,3 +30,10 @@ writes `<bag>/localised_path.csv` (`t,x,y,yaw,fit_err_m`).
   car was carried or the localiser re-found itself; laps containing them are excluded.
 - A changed layout (e.g. foam blocks) changes the lap, so lap times are only comparable on the same
   layout and map.
+
+## Per-session protocol
+The lab track is rebuilt differently each session, so:
+- map each layout first ([mapping.md](mapping.md)) and time every run from that session on its own map,
+- set `--lap-len` from that session's slow mapping lap (the clean-lap filter uses it),
+- compare algorithms within a session (gap_v3 vs gap_v4 vs human), and report results across
+  sessions as relative improvements (e.g. "gap_v4 X% faster than gap_v3"), not raw lap times.
