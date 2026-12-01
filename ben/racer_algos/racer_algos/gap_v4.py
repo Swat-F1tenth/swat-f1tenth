@@ -18,6 +18,8 @@ v4 changes:
     so it does not brake mid-corner for an inside wall that is not on its path.
   - Looks 6 m ahead instead of 4, so the braking limit lets it run faster on straights.
   - Steering gain: the car turns 0.925x what it is told (IMU circles), so commands are scaled up.
+  - Direction memory: for prefer_time after a recovery, only gaps on the side it was turning
+    toward count, so it carries on round the corner instead of driving back the way it came.
   - Recovery: commanded to move but odometry says stopped for stuck_time -> reverse with the
     wheels turned the other way for recover_time, then carry on.
 
@@ -65,7 +67,8 @@ class GapV4(RacerNode):
                          start_grace=2.0,          # s after launch with no stuck detection
                          stuck_time=0.7,           # s commanded but not moving -> stuck
                          recover_time=0.9,         # s of reversing
-                         recover_speed=0.7)
+                         recover_speed=0.7,
+                         prefer_time=2.0)          # s after a recovery that only gaps on the turning side count
         self.prev_steering = 0.0
         self.prev_target = None
         self.hold_start = None
@@ -74,6 +77,8 @@ class GapV4(RacerNode):
         self.cooldown_until = 0.0
         self.recover_steer = 0.0
         self._t_start = None
+        self.prefer_side = 0.0
+        self.prefer_until = 0.0
 
     def _now(self):
         return self.get_clock().now().nanoseconds * 1e-9
@@ -112,6 +117,14 @@ class GapV4(RacerNode):
             return None
 
         search = r
+        # Direction memory: right after backing out of a corner, only consider gaps on the side we
+        # were turning toward (plus a little either side of straight). Without this, the car backed
+        # off the pillar, saw the open straight behind it, and drove back the way it came.
+        if self._now() < self.prefer_until:
+            allowed = a * self.prefer_side >= -deg(15.0)
+            if (r[allowed] > 0.1).any():
+                search = np.where(allowed, r, -1.0)
+                max_val = float(search.max())
         if self.prev_target is not None:
             near = np.abs(a - self.prev_target) < deg(self.p('sticky_deg'))
             held_depth = float(r[near].max()) if near.any() else 0.0
@@ -248,6 +261,8 @@ class GapV4(RacerNode):
                 elif now - self.stuck_since > self.p('stuck_time'):
                     # Back out with the wheels the other way, so the nose swings off the wall.
                     side = 1.0 if self.prev_steering >= 0 else -1.0
+                    self.prefer_side = side
+                    self.prefer_until = now + self.p('recover_time') + self.p('prefer_time')
                     self.recover_steer = -side * STEER_MAX
                     self.recover_until = now + self.p('recover_time')
                     self.cooldown_until = self.recover_until + 1.5
