@@ -8,7 +8,7 @@ Everything here is Ben's and lives only on the `ben` branch. Nothing in it edits
 | Folder | What |
 |---|---|
 | [`CALIBRATION.md`](CALIBRATION.md) | Every measured number for the car (steering, IMU, braking, ...) and how it was measured |
-| [`guides/`](guides/) | Step by step: [mapping](guides/mapping.md), [gap_v4 settings and tuning](guides/gap_v4.md), [system ID](guides/system_id.md), [lab checklist](guides/lab_checklist.md) |
+| [`guides/`](guides/) | Step by step: [mapping](guides/mapping.md), [lap timing](guides/lap_timing.md), [gap_v4 settings and tuning](guides/gap_v4.md), [system ID](guides/system_id.md), [lab checklist](guides/lab_checklist.md) |
 | [`sessions/`](sessions/) | Lab session notes: what was run, results, open issues |
 | [`profiles/ben/`](profiles/ben/) | Ben's VESC profile (wheelbase 0.324, servo_min 0.15) |
 | [`racer_algos/`](racer_algos/) | ROS 2 package of driving algorithms (`gap_v4` is the current best) |
@@ -17,19 +17,27 @@ Everything here is Ben's and lives only on the `ben` branch. Nothing in it edits
 
 ## Latest results: real car, lab track (2026-11-30)
 
-![Mean speed per run](assets/speed_2026-11-30.png)
+![Lap times](assets/laps_2026-11-30.png)
 
-- **Mean speed 2.00 -> 2.40 m/s (+20%)** from gap_v3 to gap_v4 on the same track, sustained over a
-  9-minute, **754 m** run. Top speed **2.43 -> 3.52 m/s (+45%)**.
-- **~2.0 km and ~23 min of autonomous driving** in one session; mean speed **1.07 -> 2.40 m/s**.
-- Every speed limit in gap_v4 comes from a **measured** number (braking 1.8-2.6 m/s^2, acceleration
-  ~3 m/s^2, steering gain 0.925), not a sim guess. See [CALIBRATION.md](CALIBRATION.md).
+Laps timed by locating the car on the slam_toolbox map ([how](guides/lap_timing.md)); 41 m lap.
+
+- **gap_v3 -> gap_v4, same track: median lap 21.9 s -> 17.5 s (-20%), best 21.7 s -> 16.9 s (-22%).**
+- **Best lap 41.9 s -> 16.9 s (-60%)** over one session of data-driven changes.
+- Top speed **2.43 -> 3.52 m/s (+45%)**; ~2.0 km and ~23 min of autonomous driving.
+- Every speed limit in gap_v4 is a **measured** number (braking 1.8-2.6 m/s^2, acceleration ~3 m/s^2,
+  steering gain 0.925), not a sim guess. See [CALIBRATION.md](CALIBRATION.md).
 - **Clean slam_toolbox map** of the lab track; two independent passes agree ([tracks/](tracks/)).
 
+<details><summary>Mean speed per run, and the localised paths</summary>
+
+![Mean speed per run](assets/speed_2026-11-30.png)
+![Localised paths](assets/localised_paths_2026-11-30.png)
+</details>
+
 > [!NOTE]
-> These are mean moving speeds from odometry, not lap times: this track has S-bends and the
-> layout changed during the day (foam blocks added), so laps are not yet timed reliably. Lap
-> timing against the map is next. One day, one track. Details: [sessions/2026-11-30.md](sessions/2026-11-30.md).
+> One day, one layout, small samples (n = 1 to 11 clean laps per configuration). gap_v4's laps
+> spread wider than gap_v3's (16.9-23.5 s; its first two laps were slow). No human laps on this
+> layout yet. Details: [sessions/2026-11-30.md](sessions/2026-11-30.md).
 
 ## Setup
 
@@ -54,7 +62,7 @@ Safety: the drive mux has no autonomous lock, so anything published on `/drive` 
 
 | File | What |
 |---|---|
-| `gap_v4.py` | **Current best.** Follow-the-gap with a speed law from measured physics (braking, grip, arc clearance, body clearance), steering-gain compensation, steering rate limit, and stuck recovery. 2.40 m/s average / 3.52 m/s top over 754 m on 2026-11-30. |
+| `gap_v4.py` | **Current best.** Follow-the-gap with a speed law from measured physics (braking, grip, arc clearance, body clearance), steering-gain compensation, steering rate limit, stuck recovery and direction memory. Median lap 17.5 s vs gap_v3's 21.9 s on 2026-11-30. |
 | `gap_v3.py` | Previous version. Has a speed floor that pins the car against walls; kept for comparison. |
 | `gap_v2.py`, `follow_the_gap.py` | Earlier gap followers |
 | `pursuit.py` | Pure pursuit on a waypoint file (not yet validated on the car) |
@@ -72,6 +80,7 @@ Every `.py` not starting with `_` becomes `ros2 run racer_algos <name>`.
 | `sysid_drive.py` | Scripted speed steps and circles for system ID, with lidar safety stops |
 | `bag_to_csv_mac.py`, `fit_physics.py` | Read ros2 bags on a Mac (no ROS), fit the speed and steering model |
 | `run_summary.py` | One-screen summary of an algorithm run from its bag |
+| `lap_times.py` | Locate the car on a map in a bag and time clean laps |
 | `slam/run_slam.sh` | Offline slam_toolbox on a bag, in a ROS 2 Humble VM. Uses `imu_odom_tf.py` to replace the car's odometry heading (wrong wheelbase) with the IMU's |
 | `bag_to_map.py` | Homemade scan-matching mapper. Works on slow corridor bags, not on the lab track; use slam_toolbox |
 

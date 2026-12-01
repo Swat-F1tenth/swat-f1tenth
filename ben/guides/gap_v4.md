@@ -30,7 +30,8 @@ rate-limit (`max_steer_step`) and divide by the measured `steer_gain`.
 
 then it may only **rise** at `accel_up` (drops instantly). Below `min_speed` it crawls if there is
 room, else stops. If it is stopped (or has had no room) for `stuck_time`, it reverses for
-`recover_time` with the wheels turned the other way. No stuck detection for `start_grace` after launch.
+`recover_time` with the wheels turned the other way, then for `prefer_time` only looks for gaps on the
+side it was turning toward. No stuck detection for `start_grace` after launch.
 
 ## All settings
 | Setting | Default | Unit | Notes |
@@ -58,6 +59,7 @@ room, else stops. If it is stopped (or has had no room) for `stuck_time`, it rev
 | `deadband_deg` | 2.0 | deg | |
 | `start_grace` | 2.0 | s | |
 | `stuck_time` / `recover_time` / `recover_speed` | 0.7 / 0.9 / 0.7 | s, s, m/s | recovery |
+| `prefer_time` | 2.0 | s | after a recovery, only gaps on the turning side count (added after the session, not yet run on the car) |
 
 ## Settings used on 2026-11-30 and what happened
 | Run | Settings | Result |
@@ -65,10 +67,10 @@ room, else stops. If it is stopped (or has had no room) for `stuck_time`, it rev
 | gap_v3 | `v_max 1.2, max_speed 1.5, brake_accel 1.5, v_corner 0.8` | clean, 1.07 mean |
 | gap_v3 | `v_max 1.6, max_speed 2.0, brake_accel 2.0, v_corner 0.9` | 1.39 mean; caught once by glass (fixed with cardboard) |
 | gap_v3 | `v_max 2.0, max_speed 2.4, brake_accel 2.5, v_corner 1.0` | 1.72 mean, clean |
-| gap_v3 | `v_max 2.4, max_speed 2.8, brake_accel 2.2, v_corner 1.1` | 2.00 mean; pinned at the pillar 3x (speed floor bug) |
+| gap_v3 | `v_max 2.4, max_speed 2.8, brake_accel 2.2, v_corner 1.1` | median lap 21.9 s, best 21.7; pinned at the pillar 3x (speed floor bug) |
 | gap_v4 (first) | `v_max 3.0` then `3.5, a_lat 3.5` | hit the pillar at 2.8 m/s: braked too late |
 | gap_v4 + early braking | `v_max 3.5` | pillar OK, slow corners (0.8 m/s at full lock) |
-| gap_v4 + arc clearance | `v_max 3.5, a_lat 4.0` | **2.40 mean, 3.52 top, 754 m** |
+| gap_v4 + arc clearance | `v_max 3.5, a_lat 4.0` | **median lap 17.5 s, best 16.9 s** (11 clean laps); 2.40 mean, 3.52 top, 754 m |
 | gap_v4, foam-block layout | `v_max 3.0, a_lat 4.0, safety_margin 0.25` | side-swiped blocks; fixed with rate limit + body clearance |
 | gap_v4 final (defaults above) | defaults | ran once; bag still on the car, not yet analysed |
 
