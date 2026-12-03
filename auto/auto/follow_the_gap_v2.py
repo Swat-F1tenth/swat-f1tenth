@@ -3,6 +3,7 @@ from rclpy.node import Node
 import numpy as np
 from sensor_msgs.msg import LaserScan
 from ackermann_msgs.msg import AckermannDriveStamped
+from nav_msgs.msg import Odometry
 
 class DisparityFollowGap(Node):
     def __init__(self):
@@ -14,16 +15,39 @@ class DisparityFollowGap(Node):
         drive_topic = self.get_parameter('drive_topic').get_parameter_value().string_value
         self.drive_pub = self.create_publisher(AckermannDriveStamped, drive_topic, 10)
 
+        # Measured speed, used by the brake boost in step 5
+        self.declare_parameter('odom_topic', '/odom')
+        odom_topic = self.get_parameter('odom_topic').get_parameter_value().string_value
+        self.v_meas = 0.0
+        self.odom_sub = self.create_subscription(Odometry, odom_topic, self.odom_callback, 10)
+
+        # Speed parameters (override at launch, e.g. v_max:=3.5, without rebuilding)
+        # Previous fixed values: V_CORNER, V_MAX, A_BRAKE = 1.9, 2.5, 1.5 ; MAX_LIDAR_DIST = 4.0
+        # Hardware limit is ~5.5 m/s (VESC speed_max 23250 ERPM), but in simulation every
+        # run above ~4 m/s crashed, so the default is 3.0.
+        self.declare_parameter('v_corner', 1.9)        # was 1.9
+        self.declare_parameter('v_max', 3.0)           # was 2.5   (hardware max ~5.5)
+        self.declare_parameter('a_brake', 1.0)         # was 1.5   (real braking at small speed steps is ~0.85-1.1 m/s^2)
+        self.declare_parameter('brake_boost', True)    # was off   (command a lower speed to brake harder)
+        self.V_CORNER = self.get_parameter('v_corner').get_parameter_value().double_value
+        self.V_MAX = self.get_parameter('v_max').get_parameter_value().double_value
+        self.A_BRAKE = self.get_parameter('a_brake').get_parameter_value().double_value
+        self.BRAKE_BOOST = self.get_parameter('brake_boost').get_parameter_value().bool_value
+
         # Vehicle & Algorithmic Parameters
         self.CAR_WIDTH = 0.33             # Total vehicle width (meters)
         self.SAFETY_MARGIN = 0.45         # Clearance buffer from wall apex (meters)
         self.DISPARITY_THRESHOLD = 0.35   # Step change (meters) to trigger disparity
-        self.MAX_LIDAR_DIST = 4.0         # Max range cap (meters)
+        # self.MAX_LIDAR_DIST = 4.0       # old value
+        self.MAX_LIDAR_DIST = 6.0         # Max range cap (meters); must see far enough to brake from v_max
         self.FOV_DEG = 70.0               # Forward FOV (+/- 70 degrees)
 
         # Steering Smoothing
         self.prev_steering = 0.0
         self.SMOOTHING_ALPHA = 0.60       # Low-pass filter (0.1 = smooth, 1.0 = raw)
+
+    def odom_callback(self, msg):
+        self.v_meas = msg.twist.twist.linear.x
 
     def scan_callback(self, scan_msg):
         ranges = np.array(scan_msg.ranges)
@@ -109,12 +133,19 @@ class DisparityFollowGap(Node):
         self.prev_steering = smoothed_steering
 
         # 5. Speed: faster when the chosen direction is deep and straight
-        V_CORNER, V_MAX, A_BRAKE = 1.9, 2.5, 1.5
+        # V_CORNER, V_MAX, A_BRAKE = 1.9, 2.5, 1.5   # old fixed values (now ROS parameters, see __init__)
+        V_CORNER, V_MAX, A_BRAKE = self.V_CORNER, self.V_MAX, self.A_BRAKE
         depth = proc_ranges[target_idx]   # free space toward the target
         v_depth = np.sqrt(V_CORNER**2 + 2 * A_BRAKE * max(depth - 0.8, 0.0))
         v_angle = V_MAX - (V_MAX - V_CORNER) * min(abs(target_angle) / np.radians(40), 1.0)
         speed = float(np.clip(min(v_depth, v_angle), V_CORNER, V_MAX))
         #speed = 1.5 if abs(target_angle) < np.radians(10) else 1.0
+
+        # Brake boost: the VESC speed loop brakes in proportion to the speed error
+        # (~0.85-1.1 m/s^2 for small steps, ~1.5 m/s^2 when asked for 0), so when we
+        # must slow down by more than 0.3 m/s, ask for a lower speed until we get there.
+        if self.BRAKE_BOOST and self.v_meas - speed > 0.3:
+            speed = max(0.0, speed - 2.0 * (self.v_meas - speed))
 
         # Publish
         drive_msg = AckermannDriveStamped()
