@@ -25,7 +25,9 @@ New layout, mapped the same day; laps timed by locating the car on that map; 47 
 - **gap_v4 -> gap_v5, same layout: best lap 25.1 s -> 18.5 s (-26%), median 32.0 s -> 18.8 s (-41%).**
 - **Reverses 28 -> 0.** Zig-zag at speed 1.95 -> 0.56 steering flips per second; full lock 16% -> 2% of the time.
 - Fixes found by replaying gap_v4's decisions on the recorded scans ([gap_v5](guides/gap_v5.md)).
-- Map, sim-ready track and the raw bags are in the repo ([tracks/](tracks/), [data/](data/)).
+- Map, sim-ready track and the raw bags are in the repo ([tracks/](tracks/), [data/](data/)), plus per-scan **position, heading, velocity and acceleration** CSVs for each run ([columns](data/README.md#state-csv-columns)).
+
+![gap_v5 speed, acceleration and heading over one lap](assets/v5_lap_state_2026-12-03.png)
 
 ## Previous: real car, lab track (2026-11-30)
 
