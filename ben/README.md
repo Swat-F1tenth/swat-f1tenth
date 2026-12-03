@@ -8,14 +8,26 @@ Everything here is Ben's and lives only on the `ben` branch. Nothing in it edits
 | Folder | What |
 |---|---|
 | [`CALIBRATION.md`](CALIBRATION.md) | Every measured number for the car (steering, IMU, braking, ...) and how it was measured |
-| [`guides/`](guides/) | Step by step: [mapping](guides/mapping.md), [lap timing](guides/lap_timing.md), [gap_v4 settings and tuning](guides/gap_v4.md), [system ID](guides/system_id.md), [lab checklist](guides/lab_checklist.md) |
+| [`guides/`](guides/) | Step by step: [mapping](guides/mapping.md), [lap timing](guides/lap_timing.md), [gap_v5](guides/gap_v5.md), [gap_v4 settings and tuning](guides/gap_v4.md), [portable router](guides/portable_router.md), [system ID](guides/system_id.md), [lab checklist](guides/lab_checklist.md) |
 | [`sessions/`](sessions/) | Lab session notes: what was run, results, open issues |
 | [`profiles/ben/`](profiles/ben/) | Ben's VESC profile (wheelbase 0.324, servo_min 0.15) |
-| [`racer_algos/`](racer_algos/) | ROS 2 package of driving algorithms (`gap_v4` is the current best) |
+| [`racer_algos/`](racer_algos/) | ROS 2 package of driving algorithms (`gap_v5` is the current best) |
 | [`scripts/`](scripts/) | Tools: driving, system ID, mapping, run analysis |
 | [`tracks/`](tracks/) | Maps built with slam_toolbox |
+| [`data/`](data/) | Zipped bags and localised paths, to rebuild maps or test in the sim |
 
-## Latest results: real car, lab track (2026-11-30)
+## Latest results: real car, lab track (2026-12-03)
+
+![Map with gap_v5 laps](assets/map_2026-12-03.png)
+
+New layout, mapped the same day; laps timed by locating the car on that map; 47 m lap.
+
+- **gap_v4 -> gap_v5, same layout: best lap 25.1 s -> 18.5 s (-26%), median 32.0 s -> 18.8 s (-41%).**
+- **Reverses 28 -> 0.** Zig-zag at speed 1.95 -> 0.56 steering flips per second; full lock 16% -> 2% of the time.
+- Fixes found by replaying gap_v4's decisions on the recorded scans ([gap_v5](guides/gap_v5.md)).
+- Map, sim-ready track and the raw bags are in the repo ([tracks/](tracks/), [data/](data/)).
+
+## Previous: real car, lab track (2026-11-30)
 
 ![Lap times](assets/laps_2026-11-30.png)
 
