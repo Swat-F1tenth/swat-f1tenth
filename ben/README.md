@@ -18,11 +18,13 @@ Everything here is Ben's and lives only on the `ben` branch. Nothing in it edits
 
 ## Latest results: real car, lab track (2026-12-03)
 
-![Map with gap_v5 laps](assets/map_2026-12-03.png)
+![Map with one gap_v5 lap](assets/map_2026-12-03.png)
 
-New layout, mapped the same day; laps timed by locating the car on that map; 47 m lap.
+![Every run on the map, one panel each](assets/localised_paths_2026-12-03.png)
 
-- **gap_v4 -> gap_v5, same layout: best lap 25.1 s -> 18.5 s (-26%), median 32.0 s -> 18.8 s (-41%).**
+New layout, mapped the same day; laps timed by locating the car on that map; ~50 m lap (51 m by the wheels).
+
+- **gap_v4 -> gap_v5, same layout: best lap 24.9 s -> 18.4 s (-26%), median 32.2 s -> 19.0 s (-41%).**
 - **Reverses 28 -> 0.** Zig-zag at speed 1.95 -> 0.56 steering flips per second; full lock 16% -> 2% of the time.
 - Fixes found by replaying gap_v4's decisions on the recorded scans ([gap_v5](guides/gap_v5.md)).
 - Map, sim-ready track and the raw bags are in the repo ([tracks/](tracks/), [data/](data/)), plus per-scan **position, heading, velocity and acceleration** CSVs for each run ([columns](data/README.md#state-csv-columns)).

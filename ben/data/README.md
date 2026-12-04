@@ -10,7 +10,7 @@ Topics in every bag: `/scan` (Hokuyo, 40 Hz), `/odom` (VESC wheel speed), `/sens
 | File | What | Use it for |
 |---|---|---|
 | `map_lap_155926.zip` | gap_v5 at 1.0 m/s, one lap each direction, 198 s | **Building your own map** (`../scripts/slam/run_slam.sh`) |
-| `v5_155026.zip` | gap_v5, v_max 5.5, 156 s, 5 clean laps (best 18.5 s) | Replaying / comparing algorithms |
+| `v5_155026.zip` | gap_v5, v_max 5.5, 177 s, 5 clean laps (best 18.4 s) | Replaying / comparing algorithms |
 | `v4_gap_155635.zip` | gap_v4, v_max 3.0, 198 s, 28 reverses | The "before" for gap_v5 |
 | `*_state.csv` | **position, heading, velocity and acceleration at every scan (~40 Hz)**, columns below | Plotting, speed maps, comparing runs, sim validation |
 
@@ -39,11 +39,18 @@ One row per lidar scan (~40 Hz). Made with `../scripts/export_state.py <bag> <ou
 ![gap_v5 speed, acceleration and heading over one lap](../assets/v5_lap_state_2026-12-03.png)
 
 The finished maps are already in `../tracks/Lab1203` (raw slam_toolbox) and `../tracks/Lab1203_track`
-(cleaned for the simulator).
+(cleaned for the simulator). Every run's paths, one panel each:
+
+![Every run on the map](../assets/localised_paths_2026-12-03.png)
 
 ## Map it yourself
 ```bash
 unzip map_lap_155926.zip
-bash ../scripts/slam/run_slam.sh map_lap_155926 MyLab1203 0.5      # in a ROS 2 Humble VM with slam_toolbox
+PARAMS=$PWD/../scripts/slam/slam_params_odom.yaml \
+  bash ../scripts/slam/run_slam.sh map_lap_155926 MyLab1203 0.5     # in a ROS 2 Humble VM with slam_toolbox
+python3 ../scripts/lap_times.py <MyLab1203.yaml> map_lap_155926         # localise the run on your map
+python3 ../scripts/clean_track.py <MyLab1203.yaml> MyLab1203_track map_lap_155926   # sim-ready copy
 ```
+`slam_params_odom.yaml` trusts the wheel odometry more than the default. Without it the long, featureless
+straight stretches during mapping and the far end appears twice.
 See [`../guides/mapping.md`](../guides/mapping.md).

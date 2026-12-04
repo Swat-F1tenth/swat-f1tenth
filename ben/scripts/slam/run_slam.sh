@@ -10,7 +10,7 @@ export ROS_DOMAIN_ID=77                     # keep away from anything else on th
 LOG=/tmp/slam_$NAME; mkdir -p $LOG
 python3 "$HERE/imu_odom_tf.py" --ros-args -p use_sim_time:=true > $LOG/odom.log 2>&1 &
 P1=$!
-ros2 run slam_toolbox sync_slam_toolbox_node --ros-args --params-file "$HERE/slam_params.yaml" > $LOG/slam.log 2>&1 &
+ros2 run slam_toolbox sync_slam_toolbox_node --ros-args --params-file "${PARAMS:-$HERE/slam_params.yaml}" > $LOG/slam.log 2>&1 &
 P2=$!
 sleep 3
 DUR=$(python3 -c "import yaml;print(yaml.safe_load(open('$BAG/metadata.yaml'))['rosbag2_bagfile_information']['duration']['nanoseconds']/1e9)")
