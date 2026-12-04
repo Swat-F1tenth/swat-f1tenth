@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 from scipy import interpolate
 import shapely
 from pathlib import Path
+import yaml
+import math
 
 num_tracks = 150
 num_centerline_coords = 150
@@ -113,16 +115,32 @@ for i in range(0, num_tracks):
     plt.close()
     
 
-    np.savetxt(output_dir_cl / f"centerline_{i}.tsv", smooth_points, delimiter="\t", header=header_str)
-    print(f"saved track #{i}")
+    #np.savetxt(output_dir_cl / f"centerline_{i}.tsv", smooth_points, delimiter="\t", header=header_str)
+    #print(f"saved track #{i}")
 
-    
+    x = float(smooth_points[1][0])
+    y = float(smooth_points[1][1])
 
+    # Calculate direction from the next spline point
+    dx = float(smooth_points[2][0]) - x
+    dy = float(smooth_points[2][1]) - y
 
+    yaw = math.atan2(dy, dx)
 
+    origin = f"({x}, {y}, {yaw})"    
 
-    
+    data = dict(
+    image=f"track_{i}.png",
+    resolution=1.0,
+    origin=origin,
+    negate=0,
+    occupied_thresh=0.45,
+    free_thresh=0.196,
+    track_width=float(total_width_m)
+    )
 
-
-
-
+    with open(
+        f"/Users/fsteele/F1Tenth/swat-f1tenth/ppo/trackdata/tracks/{i}.yaml",
+        "w"
+    ) as outfile:
+        yaml.safe_dump(data, outfile, default_flow_style=False, sort_keys=False)

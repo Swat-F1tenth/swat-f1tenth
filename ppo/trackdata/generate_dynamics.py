@@ -29,6 +29,10 @@ masseqmotors = (0.5*(motor_mass**2)*(gearingratio**2)/0.001)/(0.009**2)
 masseq = masseqwheels+masseqwheels
 equivalent_mass = mass_kg + mass_kg*(masseq)
 
+amax = force/equivalent_mass
+
+print(amax)
+
 print(equivalent_mass)
 
 print(force)
