@@ -1,0 +1,7 @@
+image: track_70.png
+resolution: 1.0
+origin: (7.543352033043851, 23.72951069995895, 2.5697832776924)
+negate: 0
+occupied_thresh: 0.45
+free_thresh: 0.196
+track_width: 2.785403473151467

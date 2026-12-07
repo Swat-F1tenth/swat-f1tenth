@@ -1,0 +1,7 @@
+image: track_198.png
+resolution: 1.0
+origin: (15.350868460101184, 25.377785967845327, 2.6203408642672077)
+negate: 0
+occupied_thresh: 0.45
+free_thresh: 0.196
+track_width: 1.4235959632306574

@@ -1,7 +1,0 @@
-image: track_119.png
-resolution: 1.0
-origin: (5.550853517638084, 15.422063249113135, 1.949452921375967)
-negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.5315085569384772

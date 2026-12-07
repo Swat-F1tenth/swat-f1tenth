@@ -1,7 +1,0 @@
-image: track_135.png
-resolution: 1.0
-origin: (4.4548771617053555, 16.589670248643728, 1.6262070942387281)
-negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.6137307119341184

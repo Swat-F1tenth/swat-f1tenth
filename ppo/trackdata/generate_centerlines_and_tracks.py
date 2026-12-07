@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 import math
 
-num_tracks = 150
+num_tracks = 200
 num_centerline_coords = 150
 
 #All units in meters unless otherwise specified
@@ -24,7 +24,6 @@ min_width=20
 
 script_dir = Path(__file__).resolve().parent
 output_dir_tr = script_dir / "tracks"
-output_dir_cl = script_dir / "centerlines"
 
 def calculate_max(maximumvalue, minimumvalue):
     maxrandvalue=(maximumvalue-minimumvalue)
@@ -111,12 +110,15 @@ for i in range(0, num_tracks):
 
     header_str = "x_m\ty_m\tw_tr_right_m\tw_tr_left_m"
 
-    plt.savefig(output_dir_tr / f"track_{i}.png")
+    output_dir_tr_i = Path(f"{output_dir_tr}/{i}/")
+    output_dir_tr_i.mkdir(parents=True, exist_ok=True)
+
+    plt.savefig(output_dir_tr_i/f"track_{i}.png")
     plt.close()
     
 
-    #np.savetxt(output_dir_cl / f"centerline_{i}.tsv", smooth_points, delimiter="\t", header=header_str)
-    #print(f"saved track #{i}")
+    np.savetxt(output_dir_tr_i/f"centerline_{i}.tsv", smooth_points, delimiter="\t", header=header_str)
+    print(f"saved track #{i}")
 
     x = float(smooth_points[1][0])
     y = float(smooth_points[1][1])
@@ -140,7 +142,7 @@ for i in range(0, num_tracks):
     )
 
     with open(
-        f"/Users/fsteele/F1Tenth/swat-f1tenth/ppo/trackdata/tracks/{i}.yaml",
+        f"{output_dir_tr_i}/{i}.yaml",
         "w"
     ) as outfile:
         yaml.safe_dump(data, outfile, default_flow_style=False, sort_keys=False)
