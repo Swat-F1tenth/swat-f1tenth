@@ -1,7 +1,7 @@
 image: track_55.png
-resolution: 1.0
-origin: (13.174374676404188, 20.097504999808915, 2.0287535907128476)
+resolution: 0.3333333333333333
+origin: (3.454594620452454, 8.225597980669505, 2.116034171318484)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 2.1742481840160357
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 4.666666666666667

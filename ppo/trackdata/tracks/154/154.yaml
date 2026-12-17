@@ -1,7 +1,7 @@
 image: track_154.png
-resolution: 1.0
-origin: (4.0196394308339185, 21.453880420371245, 2.335899061292029)
+resolution: 0.3333333333333333
+origin: (5.1223108598233, 14.361075276067131, 2.4127144503626066)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.7323933783988728
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 2.6666666666666665

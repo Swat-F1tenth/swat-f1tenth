@@ -71,7 +71,7 @@ speedaccel = np.concatenate(speedpoints, accelpoints, accelpoints_2, axis=0)
 
 header_str ="v_mps"/"ax_max_mps2"/"ay_max_mps2"
 np.savetxt("/Users/fsteele/F1Tenth/swat-f1tenth/ppo/trackdata/dynamics/"/f"ggv.csv", speedaccel, delimiter="\c", header=header_str)
-
+#UPDATE THIS TU USE RELATIVE PATHING
 
 
 #DEFINING CONSTANTS

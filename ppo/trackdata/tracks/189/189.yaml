@@ -1,7 +1,7 @@
 image: track_189.png
-resolution: 1.0
-origin: (3.9431821415176804, 15.303763090827246, 1.520732360147113)
+resolution: 0.3333333333333333
+origin: (2.9832279555977417, 19.65707314319517, 1.3095289367309646)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.263419301027921
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 5.666666666666667

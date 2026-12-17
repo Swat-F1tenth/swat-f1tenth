@@ -1,7 +1,7 @@
 image: track_142.png
-resolution: 1.0
-origin: (1.0096705110831208, 17.34922248372707, 1.673070269681303)
+resolution: 0.3333333333333333
+origin: (5.145308390449008, 21.858550231848366, 2.218537537126867)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.490481139361754
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 2.6666666666666665

@@ -1,7 +1,7 @@
 image: track_185.png
-resolution: 1.0
-origin: (1.8159304555156486, 14.696007484068293, 1.535290373219945)
+resolution: 0.3333333333333333
+origin: (0.6432976049747741, 0.24981419126384274, -2.7918839409719975)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.3787387385492278
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 5.333333333333333

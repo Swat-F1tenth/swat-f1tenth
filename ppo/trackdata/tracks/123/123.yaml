@@ -1,7 +1,7 @@
 image: track_123.png
-resolution: 1.0
-origin: (4.3671498323278035, 23.612463545852588, 1.4586764456925314)
+resolution: 0.3333333333333333
+origin: (7.804557393782266, 4.382841271666585, 2.122172218509798)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.2624335355497678
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 5.666666666666667

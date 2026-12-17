@@ -1,7 +1,7 @@
 image: track_134.png
-resolution: 1.0
-origin: (2.8616281923638174, 18.18787315305469, 1.5361522663223806)
+resolution: 0.3333333333333333
+origin: (3.753350681272234, 7.119161813387664, 2.465283046261025)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.6378050830977076
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 2.6666666666666665

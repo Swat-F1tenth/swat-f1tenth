@@ -1,7 +1,7 @@
 image: track_195.png
-resolution: 1.0
-origin: (6.593159267002013, 6.498355623342963, 1.9881250287852876)
+resolution: 0.3333333333333333
+origin: (2.1431934200882305, 9.594932420153789, 1.7410466863176104)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 2.409773631038073
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 3.6666666666666665

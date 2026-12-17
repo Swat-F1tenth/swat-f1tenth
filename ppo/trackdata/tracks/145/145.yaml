@@ -1,7 +1,7 @@
 image: track_145.png
-resolution: 1.0
-origin: (6.005928384553407, 7.3335156365827565, 2.5008912467748563)
+resolution: 0.3333333333333333
+origin: (7.636206341507943, 27.647741577155948, 2.8767576597102793)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 2.482885823355064
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 4.333333333333333

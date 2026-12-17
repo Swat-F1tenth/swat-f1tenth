@@ -9,8 +9,10 @@ from pathlib import Path
 import yaml
 import math
 
-num_tracks = 200
-num_centerline_coords = 150
+num_tracks = 250
+num_centerline_coords = 250
+
+scale_factor = 3
 
 #All units in meters unless otherwise specified
 track_max_size = 100 #This refers to the maximum side length of a square bounding the track area. E.g. 10 for a circular track of radius 5
@@ -19,8 +21,8 @@ track_min_size = 20
 max_points=25 #Max number of points to spawn for the concave hull. Higher values leads to basically square tracks, small are more varied.
 min_points=8 #Minimum number of points of the above
 
-max_width=30
-min_width=20
+max_width=6*scale_factor
+min_width=2*scale_factor
 
 script_dir = Path(__file__).resolve().parent
 output_dir_tr = script_dir / "tracks"
@@ -131,14 +133,16 @@ for i in range(0, num_tracks):
 
     origin = f"({x}, {y}, {yaw})"    
 
+    resolution = 1.0/scale_factor
+
     data = dict(
     image=f"track_{i}.png",
-    resolution=1.0,
+    resolution=resolution,
     origin=origin,
     negate=0,
-    occupied_thresh=0.45,
-    free_thresh=0.196,
-    track_width=float(total_width_m)
+    occupied_thresh=0.5,
+    free_thresh=0.100,
+    track_width=float(width/scale_factor)
     )
 
     with open(
@@ -146,3 +150,5 @@ for i in range(0, num_tracks):
         "w"
     ) as outfile:
         yaml.safe_dump(data, outfile, default_flow_style=False, sort_keys=False)
+
+    print(f"{i} complete")

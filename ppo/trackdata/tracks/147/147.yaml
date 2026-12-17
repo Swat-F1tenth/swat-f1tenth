@@ -1,7 +1,7 @@
 image: track_147.png
-resolution: 1.0
-origin: (10.221131196870585, 12.777370889424862, 1.1780197173720866)
+resolution: 0.3333333333333333
+origin: (1.272615964670882, 14.375453870292686, 1.5287825759010372)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.6238719826661123
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 4.333333333333333

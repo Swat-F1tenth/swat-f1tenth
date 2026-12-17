@@ -1,7 +1,7 @@
 image: track_24.png
-resolution: 1.0
-origin: (0.2547189274450463, 10.23830049474347, 1.339350772440896)
+resolution: 0.3333333333333333
+origin: (3.1040162499475543, 13.92465450843971, 1.4725126887202507)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.604897475307272
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 3.6666666666666665

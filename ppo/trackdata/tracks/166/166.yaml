@@ -1,7 +1,7 @@
 image: track_166.png
-resolution: 1.0
-origin: (7.588770095025994, 19.94441418106969, 1.5851730861904678)
+resolution: 0.3333333333333333
+origin: (0.9897382608482654, 13.774761737644901, 1.7054470983995063)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 1.3337299414006618
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 5.666666666666667

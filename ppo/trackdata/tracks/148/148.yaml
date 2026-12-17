@@ -1,7 +1,7 @@
 image: track_148.png
-resolution: 1.0
-origin: (2.7821544283027384, 18.48207204139746, 1.41477648105818)
+resolution: 0.3333333333333333
+origin: (5.207395527628116, 25.435071618312307, 1.721411271078517)
 negate: 0
-occupied_thresh: 0.45
-free_thresh: 0.196
-track_width: 2.3833797858052987
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 4.333333333333333
