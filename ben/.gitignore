@@ -1,0 +1,8 @@
+# Machine-specific: the car's address and login. Use car.env.example as the template.
+car.env
+__pycache__/
+*.pyc
+# ros2 bags are hundreds of MB; keep them local.
+*.db3
+*.db3-shm
+*.db3-wal
