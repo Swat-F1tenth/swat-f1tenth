@@ -32,3 +32,10 @@ forks of f1tenth_system and vesc.
 ## Rules
 - Never push to main directly; open a pull request.
 - Don't edit code on the Jetson; develop on a laptop, then pull.
+2. In a bash terminal, navigate to your f1tenth workspace's src folder.
+3. Clone the repo
+4. Build the workspace with ```colcon build```
+5. Run ```source install/setup.bash```
+6. You should now be able to use our algorithms!
+
+This is a development branch!!!!!!!
