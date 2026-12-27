@@ -1,0 +1,7 @@
+image: track_157.png
+resolution: 0.3333333333333333
+origin: (6.624977867296075, 14.950838981359468, 1.24017199879867)
+negate: 0
+occupied_thresh: 0.5
+free_thresh: 0.1
+track_width: 2.3333333333333335
