@@ -27,11 +27,11 @@ class Dist_Finder_Node(Node):
             '/scan',
             self.laser_callback,
             10)
-        self.declare_parameter('odom_topic', '/odom')
-        odom_topic = self.get_parameter('odom_topic').get_parameter_value().string_value
+        self.declare_parameter('odom_topic', 'odom')
+        self.odom_topic = self.get_parameter('odom_topic').get_parameter_value().string_value
         self.odom_sub = self.create_subscription(
             Odometry,
-            odom_topic,
+            self.odom_topic,
             self.odom_callback,
             10)
         self.pid_pub = self.create_publisher(PIDInput, '/pid_calc', 10)
@@ -67,7 +67,7 @@ class Dist_Finder_Node(Node):
         self.theta = self.kp * self.error + self.kd * derivative + self.ki * self.integral
         self.prev_error = self.error
         msg = PIDInput()
-        msg.theta = -self.theta
+        msg.theta = self.theta
         self.pid_pub.publish(msg)
 
 def main(args=None):

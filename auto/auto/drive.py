@@ -12,7 +12,7 @@ class DriveNode(Node):
         # and sends a stop instead while /aeb is true. Default keeps the
         # wall follower (pid.launch.py) working unchanged.
         self.declare_parameter('input_topic', '/pid_drive')
-        input_topic = self.get_parameter('input_topic').get_parameter_value().string_value
+        self.input_topic = self.get_parameter('input_topic').get_parameter_value().string_value
 
         self.aeb_active = False
         self.nav_cmd = AckermannDriveStamped()
@@ -24,7 +24,7 @@ class DriveNode(Node):
             10)
         self.pid_sub = self.create_subscription(
             AckermannDriveStamped,
-            input_topic,
+            self.input_topic,
             self.drive_callback,
             10)
         self.drive = self.create_publisher(AckermannDriveStamped, '/drive', 10)
