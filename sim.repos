@@ -1,5 +1,9 @@
 repositories:
   f1tenth_gym_ros:
     type: git
-    url: https://github.com/f1tenth/f1tenth_gym_ros.git
+    url: git@github.com:Swat-F1tenth/f1tenth_gym_ros.git
+    version: main
+  f1tenth_gym:
+    type: git
+    url: git@github.com:f1tenth/f1tenth_gym.git
     version: main
