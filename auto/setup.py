@@ -32,6 +32,7 @@ setup(
             'pid_node = auto.pid_node:main',
             'disparity_extender_node = auto.disparity_extender_node:main',
             'waypoint_recorder_node = auto.waypoint_recorder_node:main',
+            'pure_pursuit_v2 = auto.pure_pursuit_node_v2:main',
             'drive_node = auto.drive:main'
         ],
     },
