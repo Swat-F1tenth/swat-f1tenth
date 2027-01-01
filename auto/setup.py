@@ -31,6 +31,7 @@ setup(
             'dist_finder_node = auto.dist_finder_node:main',
             'pid_node = auto.pid_node:main',
             'disparity_extender_node = auto.disparity_extender_node:main',
+            'waypoint_recorder_node = auto.waypoint_recorder_node:main',
             'drive_node = auto.drive:main'
         ],
     },
